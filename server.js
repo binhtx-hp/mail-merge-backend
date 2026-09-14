@@ -59,8 +59,8 @@ app.post('/api/license-status', async (req, res) => {
     const { data: license, error } = await supabase
       .from('licenses')
       .select('*')
-      .eq('activated_by', email)
-      .single();
+      .ilike('activated_by', email.trim())
+      .order("expires_at", { ascending: false }).limit(1).maybeSingle();
 
     if (error && error.code !== 'PGRST116') {
       console.error("License check error:", error);
